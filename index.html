@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahrzeugbewertung - Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DEMO BADGE -->
+    <div class="demo-badge">DEMO - Fahrzeugbewertung Plugin</div>
+
+    <div class="cvf-form-wrap" id="cvf-form-wrap">
+
+        <h2 class="cvf-form-title">Kostenlose Fahrzeugbewertung</h2>
+
+        <!-- Progress Bar -->
+        <div class="cvf-progress">
+            <div class="cvf-progress-bar" id="cvf-progress-bar"></div>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="cvf-steps-indicator" id="cvf-steps-indicator">
+            <div class="cvf-progress-line" id="cvf-progress-line"></div>
+            <div class="cvf-step-dot cvf-step-active" data-step="1">
+                <span class="cvf-step-num">1</span>
+                <span class="cvf-step-label">Fahrzeug</span>
+            </div>
+            <div class="cvf-step-dot" data-step="2">
+                <span class="cvf-step-num">2</span>
+                <span class="cvf-step-label">Details</span>
+            </div>
+            <div class="cvf-step-dot" data-step="3">
+                <span class="cvf-step-num">3</span>
+                <span class="cvf-step-label">Bilder</span>
+            </div>
+            <div class="cvf-step-dot" data-step="4">
+                <span class="cvf-step-num">4</span>
+                <span class="cvf-step-label">Kontakt</span>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <form id="cvf-form" novalidate>
+
+            <!-- STEP 1: Basic Vehicle Info -->
+            <div class="cvf-step cvf-step-visible" data-step="1">
+                <div class="cvf-step-header">
+                    <span class="cvf-step-icon">&#128663;</span>
+                    <div>
+                        <h3>Fahrzeugdaten</h3>
+                        <p>Grundlegende Informationen zu Ihrem Fahrzeug</p>
+                    </div>
+                </div>
+                <div class="cvf-grid">
+                    <div class="cvf-field">
+                        <label for="cvf_make" class="cvf-label">Automarke <span class="cvf-req">*</span></label>
+                        <select id="cvf_make" required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Audi</option><option>BMW</option><option>Ford</option><option>Hyundai</option><option>Mercedes-Benz</option><option>Opel</option><option>Volkswagen</option>
+                            <option disabled>────────────</option>
+                            <option>Abarth</option><option>Alfa Romeo</option><option>Aston Martin</option><option>Bentley</option><option>Bugatti</option><option>BYD</option><option>Cadillac</option><option>Chevrolet</option><option>Chrysler</option><option>Citroen</option><option>Dacia</option><option>Dodge</option><option>Ferrari</option><option>Fiat</option><option>Honda</option><option>Infiniti</option><option>Jaguar</option><option>Jeep</option><option>Kia</option><option>Lamborghini</option><option>Land Rover</option><option>Lexus</option><option>Maserati</option><option>Mazda</option><option>McLaren</option><option>MINI</option><option>Mitsubishi</option><option>Nissan</option><option>Peugeot</option><option>Porsche</option><option>Renault</option><option>Rolls-Royce</option><option>Seat</option><option>Skoda</option><option>Smart</option><option>Subaru</option><option>Tesla</option><option>Toyota</option><option>Volvo</option><option>Sonstige</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label for="cvf_model" class="cvf-label">Modell <span class="cvf-req">*</span></label>
+                        <input type="text" id="cvf_model" required class="cvf-input" placeholder="z.B. A4, Golf, 3er">
+                    </div>
+                    <div class="cvf-field">
+                        <label for="cvf_year" class="cvf-label">Baujahr <span class="cvf-req">*</span></label>
+                        <select id="cvf_year" required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <script>for(var y=2026;y>=1950;y--)document.write('<option>'+y+'</option>');</script>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label for="cvf_mileage" class="cvf-label">Kilometerstand <span class="cvf-req">*</span></label>
+                        <div class="cvf-input-icon">
+                            <input type="number" id="cvf_mileage" required class="cvf-input" placeholder="z.B. 85000" min="0">
+                            <span class="cvf-input-suffix">km</span>
+                        </div>
+                    </div>
+                    <div class="cvf-field">
+                        <label for="cvf_fuel" class="cvf-label">Kraftstoff <span class="cvf-req">*</span></label>
+                        <select id="cvf_fuel" required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Benzin</option><option>Diesel</option><option>Autogas (LPG)</option><option>Erdgas (CNG)</option><option>Elektro</option><option>Hybrid (Benzin/Elektro)</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label for="cvf_transmission" class="cvf-label">Getriebe <span class="cvf-req">*</span></label>
+                        <select id="cvf_transmission" required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Manuell</option><option>Halbautomatik</option><option>Automatik</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Vehicle Details -->
+            <div class="cvf-step" data-step="2">
+                <div class="cvf-step-header">
+                    <span class="cvf-step-icon">&#128270;</span>
+                    <div>
+                        <h3>Fahrzeugdetails</h3>
+                        <p>Weitere Details zum Zustand Ihres Fahrzeugs</p>
+                    </div>
+                </div>
+                <div class="cvf-grid">
+                    <div class="cvf-field">
+                        <label class="cvf-label">Anzahl der Türen <span class="cvf-req">*</span></label>
+                        <select required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>2/3 Türen</option><option>4/5 Türen</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Postleitzahl</label>
+                        <input type="text" class="cvf-input" placeholder="z.B. 10115" maxlength="10">
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Klimatisierung</label>
+                        <select class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Klimaanlage</option><option>Klimaautomatik</option><option>Keine Klimatisierung</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Scheckheftgepflegt</label>
+                        <select class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Ja</option><option>Nein</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Unfallfahrzeug <span class="cvf-req">*</span></label>
+                        <select required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Ja</option><option>Nein</option><option>Nicht bekannt</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Technischer Zustand <span class="cvf-req">*</span></label>
+                        <select required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Keine Mängel</option><option>Mängel vorhanden</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">TÜV</label>
+                        <select class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Kein TÜV</option><option>2 Wochen</option><option>1 Monat</option><option>2 Monate</option><option>3 Monate</option><option>4 Monate</option><option>5 Monate</option><option>6 Monate</option><option>7 Monate</option><option>8 Monate</option><option>9 Monate</option><option>10 Monate</option><option>11 Monate</option><option>12 Monate</option><option>13-15 Monate</option><option>16-18 Monate</option><option>19-21 Monate</option><option>22-24 Monate</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Fahrzeughalter</label>
+                        <select class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>1</option><option>2</option><option>3</option><option>4+</option><option>Nicht bekannt</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field cvf-field-full">
+                        <label class="cvf-label">Preisvorstellung (optional)</label>
+                        <div class="cvf-input-icon">
+                            <input type="text" class="cvf-input" placeholder="z.B. 15.000">
+                            <span class="cvf-input-suffix">&euro;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Images & Documents -->
+            <div class="cvf-step" data-step="3">
+                <div class="cvf-step-header">
+                    <span class="cvf-step-icon">&#128248;</span>
+                    <div>
+                        <h3>Bilder & Dokumente</h3>
+                        <p>Laden Sie Fotos Ihres Fahrzeugs hoch</p>
+                    </div>
+                </div>
+                <div class="cvf-upload-zone" id="cvf-upload-zone">
+                    <input type="file" id="cvf_images" multiple accept="image/*" class="cvf-file-hidden">
+                    <div class="cvf-upload-content">
+                        <svg class="cvf-upload-svg" viewBox="0 0 48 48" fill="none">
+                            <rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="18" cy="22" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M6 34l10-10 8 8 6-6 12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="cvf-upload-text">Bilder hierher ziehen oder klicken</p>
+                        <p class="cvf-upload-hint">Max. 10 Dateien, je max. 5 MB (JPG, PNG, WebP)</p>
+                    </div>
+                </div>
+                <div id="cvf-preview" class="cvf-preview"></div>
+                <div class="cvf-field cvf-field-full" style="margin-top:24px;">
+                    <label class="cvf-label">Dokumente (optional)</label>
+                    <input type="file" multiple accept=".pdf,.doc,.docx" class="cvf-file-styled">
+                    <p class="cvf-hint">PDF, DOC, DOCX</p>
+                </div>
+            </div>
+
+            <!-- STEP 4: Personal Info -->
+            <div class="cvf-step" data-step="4">
+                <div class="cvf-step-header">
+                    <span class="cvf-step-icon">&#128100;</span>
+                    <div>
+                        <h3>Kontaktdaten</h3>
+                        <p>Wie können wir Sie erreichen?</p>
+                    </div>
+                </div>
+                <div class="cvf-grid">
+                    <div class="cvf-field">
+                        <label class="cvf-label">Anrede <span class="cvf-req">*</span></label>
+                        <select required class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Frau</option><option>Herr</option>
+                        </select>
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Name <span class="cvf-req">*</span></label>
+                        <input type="text" required class="cvf-input">
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">E-Mail <span class="cvf-req">*</span></label>
+                        <input type="email" id="cvf_email" required class="cvf-input">
+                    </div>
+                    <div class="cvf-field">
+                        <label class="cvf-label">Telefon <span class="cvf-req">*</span></label>
+                        <input type="tel" required class="cvf-input">
+                    </div>
+                    <div class="cvf-field cvf-field-full">
+                        <label class="cvf-label">Nachricht (optional)</label>
+                        <textarea rows="4" class="cvf-textarea"></textarea>
+                    </div>
+                    <div class="cvf-field cvf-field-full">
+                        <label class="cvf-label">Wie sind Sie auf uns aufmerksam geworden?</label>
+                        <select class="cvf-select">
+                            <option value="">Bitte wählen...</option>
+                            <option>Google Suche</option><option>Google Maps</option><option>Freunde & Bekannte</option><option>Branchenbuch</option><option>Social Media</option><option>Sonstiges</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="cvf-consent">
+                    <label class="cvf-checkbox-label">
+                        <input type="checkbox" id="cvf_privacy" required value="1">
+                        <span class="cvf-checkmark-box"></span>
+                        <span class="cvf-consent-text">Es gelten unsere aktuellen <a href="#">Datenschutzbestimmungen</a>. Hiermit erkläre ich mich einverstanden, dass meine in das Kontaktformular eingegebenen Daten elektronisch gespeichert und zum Zweck der Kontaktaufnahme verarbeitet und genutzt werden.</span>
+                        <span class="cvf-req">*</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="cvf-nav">
+                <button type="button" class="cvf-btn cvf-btn-back" id="cvf-btn-back" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Zurück
+                </button>
+                <button type="button" class="cvf-btn cvf-btn-next" id="cvf-btn-next">
+                    Weiter
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="cvf-btn cvf-btn-submit" id="cvf-btn-submit" style="display:none;">
+                    Anfrage absenden
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- SUCCESS SCREEN (hidden by default) -->
+    <div class="cvf-form-wrap cvf-hidden" id="cvf-success-wrap">
+        <div class="cvf-success-screen" id="cvf-success-screen">
+            <div class="cvf-success-icon">
+                <svg viewBox="0 0 52 52" class="cvf-checkmark-svg">
+                    <circle class="cvf-checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="cvf-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            <h2 class="cvf-success-title">Anfrage erfolgreich gesendet!</h2>
+            <p class="cvf-success-msg">Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet. Wir werden uns in Kürze bei Ihnen melden.</p>
+            <div class="cvf-success-details">
+                <div class="cvf-success-detail-row">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Ihre Daten wurden sicher übermittelt</span>
+                </div>
+                <div class="cvf-success-detail-row">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Sie erhalten in Kürze eine Bestätigung per E-Mail</span>
+                </div>
+                <div class="cvf-success-detail-row">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Antwortzeit: innerhalb von 24 Stunden</span>
+                </div>
+            </div>
+            <div class="cvf-success-actions">
+                <button type="button" class="cvf-btn-outline" onclick="location.reload()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    Neue Anfrage
+                </button>
+                <button type="button" class="cvf-btn-outline" onclick="alert('Zur Startseite (Demo)')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke="currentColor" stroke-width="2"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2"/></svg>
+                    Zur Startseite
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
